@@ -2,6 +2,12 @@
 
 Landing page giới thiệu dịch vụ tư vấn pháp lý, dành cho khách hàng cá nhân và doanh nghiệp đang tìm kiếm đơn vị tư vấn luật.
 
+## Live Demo
+
+[Mở Landing Page TRELAW](https://phanthanhhung312it-design.github.io/trelaw-landing-page/)
+
+GitHub Actions tự động build và deploy khi có commit mới lên nhánh `main`. Nếu chưa bật Pages cho repository, vào **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**.
+
 ## Chức năng chính
 
 - Giới thiệu công ty và các dịch vụ pháp lý.
