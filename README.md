@@ -6,7 +6,7 @@ Landing page giới thiệu dịch vụ tư vấn pháp lý, dành cho khách h�
 
 [Mở Landing Page TRELAW](https://phanthanhhung312it-design.github.io/trelaw-landing-page/)
 
-GitHub Actions tự động build và deploy khi có commit mới lên nhánh `main`. Nếu chưa bật Pages cho repository, vào **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**.
+GitHub Actions tự động build và deploy khi có commit mới lên nhánh `main`. Nếu Pages chưa được bật tự động, chọn **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 
 ## Chức năng chính
 
@@ -36,6 +36,8 @@ GitHub Actions tự động build và deploy khi có commit mới lên nhánh `m
 ├── package.json          # Dependencies và scripts
 ├── package-lock.json     # Khóa phiên bản dependencies
 ├── vite.config.js        # Cấu hình Vite và React
+├── .github/workflows/
+│   └── deploy-pages.yml  # Tự động triển khai lên GitHub Pages
 ├── Dockerfile            # Build ứng dụng và image Nginx production
 ├── nginx.conf            # Cấu hình phục vụ static files và SPA routing
 ├── compose.yaml          # Cấu hình chạy container
