@@ -14,6 +14,7 @@ GitHub Actions tự động build và deploy khi có commit mới lên nhánh `m
 - Trình bày quy trình tư vấn 4 bước, tiêu chí lựa chọn và hồ sơ luật sư.
 - FAQ dạng accordion, form đăng ký tư vấn và thông tin liên hệ.
 - Điều hướng đến các section, hiệu ứng xuất hiện khi cuộn và giao diện responsive.
+- Chuyển đổi Light/Dark Mode, lưu lựa chọn giao diện trên trình duyệt.
 
 > Form hiện chỉ hiển thị thông báo xác nhận ở frontend, chưa gửi dữ liệu đến backend. Thông tin liên hệ và hồ sơ luật sư đang là dữ liệu mẫu.
 

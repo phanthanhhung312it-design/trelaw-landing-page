@@ -81,7 +81,7 @@ export default function Footer({ brand, phoneLink }) {
           <h2 className="footer-heading">Liên kết nhanh</h2>
           <ul className="footer-list">
             <li>
-              <a href="#ve-chung-toi">Về {brand.name}</a>
+              <a href="#about">Về {brand.name}</a>
             </li>
             <li>
               <a href="#dich-vu">Dịch vụ pháp lý</a>

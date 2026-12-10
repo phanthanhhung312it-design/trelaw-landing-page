@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 import Header from './components/Header';
@@ -12,6 +12,7 @@ import Quote from './components/Quote';
 import Lawyers from './components/Lawyers';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
+import AboutPage from './components/AboutPage';
 
 const BRAND = {
   name: 'TRELAW',
@@ -19,6 +20,17 @@ const BRAND = {
   address: 'TP. Hồ Chí Minh, Việt Nam',
   email: 'contact@trelaw.vn',
 };
+
+const THEME_STORAGE_KEY = 'trelaw-theme';
+
+function getSavedTheme() {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch (error) {
+    console.warn('Unable to read the saved theme preference.', error);
+    return 'light';
+  }
+}
 
 const brandPhoneLink = `tel:+84${BRAND.phone.replace(/\D/g, '').slice(1)}`;
 
@@ -155,6 +167,38 @@ const faqs = [
 ];
 
 function App() {
+  const [isAboutPage, setIsAboutPage] = useState(false);
+  const [theme, setTheme] = useState(getSavedTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#0b1319' : '#102a36');
+  }, [theme]);
+
+  function toggleTheme() {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = nextTheme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', nextTheme === 'dark' ? '#0b1319' : '#102a36');
+    setTheme(nextTheme);
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch (error) {
+      console.warn('Unable to save the theme preference.', error);
+    }
+  }
+
+  useEffect(() => {
+    const syncRoute = () => setIsAboutPage(window.location.hash === '#about');
+    syncRoute();
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, []);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -170,11 +214,29 @@ function App() {
 
     document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, []);
+  }, [isAboutPage]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [isAboutPage]);
+
+  if (isAboutPage) {
+    return (
+      <>
+        <Header brand={BRAND} activePage="about" theme={theme} onToggleTheme={toggleTheme} />
+        <main>
+          <AboutPage brand={BRAND} />
+          <Lawyers lawyers={lawyers} />
+          <Contact brand={BRAND} phoneLink={brandPhoneLink} />
+        </main>
+        <Footer brand={BRAND} phoneLink={brandPhoneLink} />
+      </>
+    );
+  }
 
   return (
     <>
-      <Header brand={BRAND} />
+      <Header brand={BRAND} theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero brand={BRAND} />
         <TrustStrip />

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Icon } from './Icon';
 
-export default function Header({ brand }) {
+export default function Header({ brand, activePage, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
@@ -25,6 +25,15 @@ export default function Header({ brand }) {
           </span>
         </a>
         <button
+          className="theme-toggle"
+          type="button"
+          aria-label={`Chuyển sang chế độ ${theme === 'light' ? 'tối' : 'sáng'}`}
+          title={`Chuyển sang chế độ ${theme === 'light' ? 'tối' : 'sáng'}`}
+          onClick={onToggleTheme}
+        >
+          <Icon name={theme === 'light' ? 'sun' : 'moon'} size={19} />
+        </button>
+        <button
           className="menu-toggle"
           type="button"
           aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
@@ -34,6 +43,13 @@ export default function Header({ brand }) {
           <Icon name={menuOpen ? 'close' : 'menu'} />
         </button>
         <nav className={`main-nav${menuOpen ? ' nav-open' : ''}`} aria-label="Điều hướng chính">
+          <a
+            href="#about"
+            className={activePage === 'about' ? 'nav-active' : ''}
+            onClick={closeMenu}
+          >
+            Về chúng tôi
+          </a>
           <a href="#dich-vu" onClick={closeMenu}>
             Dịch vụ
           </a>

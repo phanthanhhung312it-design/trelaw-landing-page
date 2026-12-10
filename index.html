@@ -8,6 +8,18 @@
       name="description"
       content="TRELAW — tư vấn pháp lý tận tâm, đồng hành cùng doanh nghiệp và cá nhân tại TP. Hồ Chí Minh."
     />
+    <script>
+      try {
+        if (localStorage.getItem('trelaw-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', '#0b1319');
+        }
+      } catch (error) {
+        console.warn('Unable to read the saved theme preference.', error);
+      }
+    </script>
     <title>TRELAW — Vững pháp lý, trọn niềm tin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
